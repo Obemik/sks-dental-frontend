@@ -1,0 +1,53 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Планшет і мобільний (рішення наше): одна колонка, бо три картки в 704px стають
+   занадто вузькими, а дві колонки лишають третю картку саму в ряду */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* 416×232, padding 28, gap 16 */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 27px; /* 28 у макеті включає рамку 1px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-page);
+}
+
+.badge {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--color-surface-mint);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--primary-300);
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--color-heading);
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .card {
+    min-height: 232px;
+  }
+}

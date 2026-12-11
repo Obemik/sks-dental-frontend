@@ -1,0 +1,19 @@
+.section {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Ліва колонка 416, картка 864 */
+@media (min-width: 1200px) {
+  .section {
+    grid-template-columns: 416px minmax(0, 1fr);
+  }
+}

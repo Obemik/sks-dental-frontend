@@ -9,6 +9,14 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -20,8 +28,9 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-heading);
-  line-height: 1.2;
+  line-height: var(--lh-h2);
 }
+h1 { line-height: var(--lh-h1); }
 h1 { font-size: var(--fs-h1); font-weight: 700; }
 h2 { font-size: var(--fs-h2); font-weight: 700; }
 h3 { font-size: var(--fs-h3); font-weight: 600; }
@@ -47,10 +56,12 @@ img, svg { display: block; max-width: 100%; }
   padding-inline: var(--gutter);
 }
 
+:root { --section-gap: 48px; }
+
 @media (min-width: 768px) {
-  :root { --gutter: 32px; }
+  :root { --gutter: 32px; --section-gap: 64px; }
 }
 
 @media (min-width: 1200px) {
-  :root { --gutter: 64px; }
+  :root { --gutter: 64px; --section-gap: 80px; }
 }

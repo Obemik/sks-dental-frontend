@@ -1,0 +1,28 @@
+/* Ширина 864 задає сітка секції; padding 32, gap 20 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 31px; /* 32 у макеті включає рамку 1px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-page);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--color-heading);
+}
+
+.author {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--primary-300);
+}
+
+.skeletonTitle { width: 40%; height: 28px; }
+.skeletonText { width: 100%; height: 20px; }
+.skeletonAuthor { width: 30%; height: 20px; }

@@ -1,5 +1,5 @@
-import { services } from '../data/services';
+import { get } from './client';
 
-export async function getServices() {
-  return services;
-}
+// Формат відповідей: docs/API.md
+export const getServices = (params) => get('/services', params);
+export const getService = (slug) => get(`/services/${encodeURIComponent(slug)}`);
