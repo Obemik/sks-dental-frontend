@@ -1,0 +1,30 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 36px;
+  height: 40px;
+  background: currentColor;
+  mask: url('../../data/img/Logo.svg') center / contain no-repeat;
+}
+
+@media (max-width: 479px) {
+  .logo {
+    gap: 6px;
+    font-size: 1rem;
+  }
+
+  .icon {
+    width: 28px;
+    height: 31px;
+  }
+}

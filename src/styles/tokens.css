@@ -49,6 +49,7 @@
   --color-surface-mint: var(--mint);
   --color-border: var(--line);
   --color-border-field: var(--line-field);
+  --color-border-on-dark: rgb(255 255 255 / 22%);
   --color-accent: var(--gold);
 
   --font-heading: 'Montserrat', sans-serif;
@@ -59,9 +60,9 @@
   --fs-h3: clamp(1.25rem, 1.09rem + 0.7vw, 1.5rem); 
   --fs-body: 1rem;                                 
 
-  --container: 1200px; /* TODO: звірити з макетом */
+  --container: 1312px;
   --gutter: 16px;
-  --radius-sm: 4px;
+  --radius-sm: 8px;
   --radius-md: 12px;
   --shadow-hover: 0 8px 20px rgb(12 75 71 / 20%);
   --transition: 0.2s ease;
