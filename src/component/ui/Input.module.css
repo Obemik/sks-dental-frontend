@@ -13,7 +13,6 @@
   color: var(--primary-300);
 }
 
-/* Висота 48 разом із рамкою: 1 + 11 + 24 (рядок 16 × 1.5) + 11 + 1. Padding у макеті 12px 16px включає рамку */
 .input {
   width: 100%;
   height: 48px;
@@ -43,8 +42,6 @@
   box-shadow: 0 0 0 1px var(--primary-300);
 }
 
-/* Стану помилки в макеті головної немає (UI Controls & States ще не експортовано):
-   червона рамка і текст під полем, кольори з палітри Error */
 .invalid,
 .invalid:hover {
   border-color: var(--error-300);

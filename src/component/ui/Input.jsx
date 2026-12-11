@@ -1,7 +1,6 @@
 import { useId } from 'react';
 import styles from './Input.module.css';
 
-// Поле з підписом за макетом (Input 41:23). error: текст помилки під полем.
 export default function Input({ label, error, className = '', id, ...props }) {
   const autoId = useId();
   const inputId = id ?? autoId;

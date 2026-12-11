@@ -1,10 +1,6 @@
-// Український номер у форматі з макета: +38 (0XX) XXX-XX-XX.
-// Працюємо з 10 цифрами національного номера (перша завжди 0).
-
 const MASK = '+38 (0__) ___-__-__';
 export const PHONE_PLACEHOLDER = MASK;
 
-// «+380671234567», «0671234567», «671234567» → «0671234567»; лише код країни → ''
 export function phoneDigits(value) {
   let digits = value.replace(/\D/g, '');
   if (digits.startsWith('38')) digits = digits.slice(2);
@@ -13,8 +9,6 @@ export function phoneDigits(value) {
   return digits.slice(0, 10);
 }
 
-// Підставляє цифри в маску і обрізає її після останньої цифри,
-// щоб Backspace стирав номер, а не впирався в незмінну частину маски
 export function formatPhone(value) {
   const digits = phoneDigits(value);
   if (!digits) return '';

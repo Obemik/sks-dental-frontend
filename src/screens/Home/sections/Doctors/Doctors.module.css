@@ -13,7 +13,6 @@
   display: grid;
 }
 
-/* Мобільний: картка на всю ширину; від 560px вже вміщуються дві */
 @media (min-width: 560px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);

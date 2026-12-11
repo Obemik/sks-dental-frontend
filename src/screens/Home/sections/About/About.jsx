@@ -5,7 +5,6 @@ import { patientsCount } from '../../../../data/home';
 import { formatRating, plural } from '../../../../utils/format';
 import styles from './About.module.css';
 
-// stats: { status, data } з Home: той самий запит, що й для плашки в Hero
 export default function About({ stats }) {
   const { status, data } = stats;
   const doctorsCount = data?.doctorsCount;
@@ -15,7 +14,6 @@ export default function About({ stats }) {
     { value: status === 'success' ? formatRating(data.rating) : '—', label: 'рейтинг клініки', fromApi: true },
     {
       value: status === 'success' ? String(doctorsCount) : '—',
-      // «4 лікарі», «5 лікарів», «1 лікар»: підпис узгоджується з числом з бази
       label: `${plural(doctorsCount ?? 4, ['лікар', 'лікарі', 'лікарів'])} в команді`,
       fromApi: true,
     },

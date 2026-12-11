@@ -6,7 +6,6 @@ import Footer from './Footer';
 export default function Layout() {
   const { pathname } = useLocation();
 
-  // SPA не прокручує сторінку вгору при переході, робимо це самі
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);

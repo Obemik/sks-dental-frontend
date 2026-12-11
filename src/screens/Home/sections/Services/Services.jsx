@@ -6,14 +6,12 @@ import { useAsync } from '../../../../hooks/useAsync';
 import styles from './Services.module.css';
 
 const LIMIT = 6;
-// Поза компонентом, щоб функція була стабільною для useAsync
 const fetchPopular = () => getServices({ popular: true, limit: LIMIT });
 
 export default function Services() {
   const { status, data, retry } = useAsync(fetchPopular);
 
   return (
-    // id потрібен для кнопки «Наші послуги» в Hero
     <section id="services" className={styles.section} aria-labelledby="services-title">
       <div className={styles.head}>
         <SectionTitle id="services-title">Наші послуги</SectionTitle>

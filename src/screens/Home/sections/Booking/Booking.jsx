@@ -14,7 +14,6 @@ function validate({ name, phone }) {
 
 const initialValues = { name: '', phone: '' };
 
-// Стан форми: 'idle' | 'submitting' | 'success' | 'error'
 export default function Booking() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
@@ -22,7 +21,6 @@ export default function Booking() {
 
   const update = (field, value) => {
     setValues((prev) => ({ ...prev, [field]: value }));
-    // Помилку поля прибираємо, щойно користувач почав її виправляти
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
     if (status === 'error') setStatus('idle');
   };
@@ -44,7 +42,6 @@ export default function Booking() {
   }
 
   return (
-    // id потрібен для кнопки «Записатися на прийом» у Hero
     <section id="booking" className={styles.section} aria-labelledby="booking-title">
       <SectionTitle id="booking-title">Запис на прийом</SectionTitle>
 

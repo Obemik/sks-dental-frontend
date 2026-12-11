@@ -6,7 +6,6 @@ import StateMessage from '../../../../component/ui/StateMessage';
 import { useAsync } from '../../../../hooks/useAsync';
 import styles from './Reviews.module.css';
 
-// На Головній у макеті один відгук: беремо найновіший схвалений
 const fetchLatest = () => getReviews({ limit: 1 });
 
 export default function Reviews() {

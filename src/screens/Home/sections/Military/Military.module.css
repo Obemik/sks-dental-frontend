@@ -1,11 +1,9 @@
-/* Figma 46:57: фон Primary 300, рамка 1.5 золота, радіус 20, padding 48 */
 .banner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 32px;
   padding: 24px;
-  /* Рамка через inset-тінь з тієї ж причини, що й у Button: border 1.5px Chrome округлює */
   box-shadow: inset 0 0 0 var(--border-strong) var(--gold);
   border-radius: var(--radius-xl);
   background: var(--primary-300);

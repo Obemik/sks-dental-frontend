@@ -7,11 +7,9 @@
 .form {
   display: grid;
   gap: 20px;
-  /* По верху, щоб текст помилки під одним полем не зсував сусідні */
   align-items: start;
 }
 
-/* Стану успіху в макеті немає: повідомлення стає на місце форми */
 .success {
   display: flex;
   flex-direction: column;
@@ -26,20 +24,17 @@
   color: var(--success-400);
 }
 
-/* Планшет (рішення наше): сітка 2×2 */
 @media (min-width: 768px) {
   .form {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 32px;
   }
 
-  /* Кнопка на рівні полів: відступ = висота підпису (20) + gap поля (8) */
   .submit {
     padding-top: 28px;
   }
 }
 
-/* Чотири колонки по 304, gap 32; кнопка на рівні полів завдяки .submit */
 @media (min-width: 1200px) {
   .form {
     grid-template-columns: repeat(4, 1fr);

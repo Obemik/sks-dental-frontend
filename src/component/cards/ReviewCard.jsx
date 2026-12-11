@@ -7,7 +7,6 @@ export default function ReviewCard({ review }) {
   return (
     <figure className={styles.card}>
       {title && <h3 className={styles.title}>{title}</h3>}
-      {/* Лапки додаємо тут, у базі текст без них (docs/API.md) */}
       <blockquote className={styles.text}>«{text}»</blockquote>
       <figcaption className={styles.author}>
         {city ? `${authorName} · ${city}` : authorName}

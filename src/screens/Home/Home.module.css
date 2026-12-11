@@ -1,4 +1,3 @@
-/* Figma «Основні секції»: padding 80 зверху і знизу, між секціями 80 (на менших екранах менше) */
 .sections {
   display: flex;
   flex-direction: column;

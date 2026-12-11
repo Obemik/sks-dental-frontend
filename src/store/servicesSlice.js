@@ -16,7 +16,7 @@ const servicesSlice = createSlice({
   name: 'services',
   initialState: {
     items: [],
-    status: 'idle', // 'idle' | 'loading' | 'success' | 'error'
+    status: 'idle',
   },
   reducers: {},
   extraReducers: (builder) => {

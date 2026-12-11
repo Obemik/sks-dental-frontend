@@ -1,6 +1,3 @@
-// Статичні тексти Головної, 1 в 1 з макета Figma (docs/design/home-spec.md).
-// Дані, що змінюються (послуги, лікарі, відгуки, рейтинг), приходять з API.
-
 export const welcomeCards = [
   {
     badge: 'Естетика',
@@ -19,5 +16,4 @@ export const welcomeCards = [
   },
 ];
 
-// Кількості пацієнтів у базі немає: це маркетингова цифра з макета
 export const patientsCount = '1 500';

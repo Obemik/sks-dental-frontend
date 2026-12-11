@@ -4,20 +4,17 @@
   gap: 32px;
 }
 
-/* Планшет і мобільний (рішення наше): одна колонка, бо три картки в 704px стають
-   занадто вузькими, а дві колонки лишають третю картку саму в ряду */
 .grid {
   display: grid;
   gap: 16px;
 }
 
-/* 416×232, padding 28, gap 16 */
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  padding: 27px; /* 28 у макеті включає рамку 1px */
+  padding: 27px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-page);

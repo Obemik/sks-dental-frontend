@@ -1,7 +1,6 @@
 import Skeleton from '../ui/Skeleton';
 import styles from './DoctorCard.module.css';
 
-// Doctor Card (Figma 41:46). Сторінки лікаря ще немає (макета теж), тому картка без посилання.
 export default function DoctorCard({ doctor }) {
   const { fullName, position, photoUrl } = doctor;
 

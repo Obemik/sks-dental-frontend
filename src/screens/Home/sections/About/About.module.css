@@ -17,7 +17,6 @@
   gap: 24px;
 }
 
-/* У розмітці підпис (dt) іде першим, як вимагає HTML, а показуємо значення зверху */
 .figures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -60,7 +59,6 @@
   }
 }
 
-/* Дві колонки по 640 */
 @media (min-width: 1200px) {
   .section {
     grid-template-columns: repeat(2, 1fr);

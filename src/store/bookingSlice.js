@@ -6,7 +6,6 @@ const bookingSlice = createSlice({
   name: 'booking',
   initialState,
   reducers: {
-    // openBooking() з хедера, openBooking({ doctorId: 5 }) з картки лікаря
     openBooking: (state, action) => ({
       ...initialState,
       ...action.payload,

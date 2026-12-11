@@ -1,10 +1,6 @@
 import { isPhoneComplete } from './phone';
 
-// Спільні правила для форм запису й підписки. Кожна функція повертає текст помилки або undefined.
-
-// Літери (зокрема українські), пробіл, апостроф, дефіс: «Анна-Марія», «Ольга О’Ніл»
 const NAME_RE = /^[\p{L}][\p{L}\s'’ʼ-]*$/u;
-// Достатня перевірка для форми: щось@домен.зона, без пробілів. Остаточно адресу перевіряє лист.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validateName(name) {
@@ -27,7 +23,6 @@ export function validateEmail(email) {
   return undefined;
 }
 
-// Прибирає поля без помилок, щоб перевіряти результат через Object.keys(errors).length
 export function collectErrors(errors) {
   return Object.fromEntries(Object.entries(errors).filter(([, message]) => message));
 }

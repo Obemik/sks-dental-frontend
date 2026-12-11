@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
 import styles from './Button.module.css';
 
-// У макеті стрілка — символ «→» шрифтом Montserrat 500 20px. У Fontsource-версії Montserrat
-// цього символу немає, браузер брав системний шрифт (на Windows і macOS різний), тому
-// малюємо стрілку SVG за формою гліфа Montserrat у тому самому блоці 20×20.
 function ArrowIcon() {
   return (
     <svg className={styles.arrow} viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -12,9 +9,6 @@ function ArrowIcon() {
   );
 }
 
-// variant: 'primary' | 'secondary' | 'outline' | 'gold' | 'link'
-// size: 'md' (48px, більшість кнопок) | 'lg' (52px, кнопки Hero)
-// to → посилання React Router, href → звичайне посилання (якір, tel:), інакше <button>
 export default function Button({
   variant = 'primary',
   size = 'md',

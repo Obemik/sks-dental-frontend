@@ -7,9 +7,6 @@ import { formatPhone, PHONE_PLACEHOLDER } from '../../../../utils/phone';
 import { collectErrors, validateEmail, validateName, validatePhone } from '../../../../utils/validation';
 import styles from './News.module.css';
 
-// Підписка на новини: верстка 1 в 1 з макета, перевірка полів і стан успіху.
-// Розсилки немає в ТЗ, тому дані поки нікуди не відправляються (заглушка в api/newsletter.js).
-// Ім'я та пошта обов'язкові, телефон необов'язковий: для розсилки достатньо пошти (наше рішення).
 function validate({ name, email, phone }) {
   return collectErrors({
     name: validateName(name),
@@ -20,7 +17,6 @@ function validate({ name, email, phone }) {
 
 const initialValues = { name: '', email: '', phone: '' };
 
-// Стан форми: 'idle' | 'submitting' | 'success'
 export default function News() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});

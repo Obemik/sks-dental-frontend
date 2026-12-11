@@ -1,8 +1,6 @@
 import Button from '../../../../component/ui/Button';
 import styles from './Military.module.css';
 
-// Статичний блок 1 в 1 з макета. Розділу для військових немає в ТЗ, тому кнопка
-// поки нічого не робить: що вона відкриває, вирішимо разом (див. CLAUDE.md, «Ще не вирішено»).
 export default function Military() {
   return (
     <section className={styles.banner} aria-labelledby="military-title">

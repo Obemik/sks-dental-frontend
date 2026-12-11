@@ -1,4 +1,3 @@
-// Українське відмінювання за числом: plural(4, ['лікар', 'лікарі', 'лікарів']) → 'лікарі'
 export function plural(n, [one, few, many]) {
   const mod10 = n % 10;
   const mod100 = n % 100;
@@ -7,5 +6,4 @@ export function plural(n, [one, few, many]) {
   return many;
 }
 
-// 5 → «5.0», як у макеті (рейтинг завжди з одним знаком після крапки)
 export const formatRating = (rating) => (rating == null ? '—' : rating.toFixed(1));

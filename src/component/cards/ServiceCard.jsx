@@ -2,7 +2,6 @@ import Button from '../ui/Button';
 import Skeleton from '../ui/Skeleton';
 import styles from './ServiceCard.module.css';
 
-// Service Card (Figma 41:37). Поки немає фото, показуємо м'ятну заглушку, як у макеті.
 export default function ServiceCard({ service }) {
   const { slug, title, shortDescription, imageUrl } = service;
 
