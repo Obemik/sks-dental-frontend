@@ -1,29 +1,34 @@
-import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchServices } from '../../store/servicesSlice';
+import { getStats } from '../../api/stats';
+import { useAsync } from '../../hooks/useAsync';
+import About from './sections/About/About';
+import Booking from './sections/Booking/Booking';
+import Doctors from './sections/Doctors/Doctors';
+import Hero from './sections/Hero/Hero';
+import Military from './sections/Military/Military';
+import News from './sections/News/News';
+import Reviews from './sections/Reviews/Reviews';
+import Services from './sections/Services/Services';
+import Welcome from './sections/Welcome/Welcome';
+import styles from './Home.module.css';
 
+// Порядок секцій як у макеті Home 1 (18:913). Специфікація: docs/design/home-spec.md
 export default function Home() {
-  const dispatch = useDispatch();
-  const { items, status } = useSelector((state) => state.services);
-
-  useEffect(() => {
-    dispatch(fetchServices());
-  }, [dispatch]);
+  // Рейтинг потрібен і в Hero, і в «Про клініку»: один запит на сторінку
+  const stats = useAsync(getStats);
 
   return (
-    <section className="container">
-      <h1>Популярні послуги</h1>
-
-      {status === 'loading' && <p>Завантаження…</p>}
-      {status === 'error' && <p>Не вдалося завантажити послуги</p>}
-      {status === 'success' && items.length === 0 && <p>Послуг поки немає</p>}
-      {status === 'success' && items.length > 0 && (
-        <ul>
-          {items.map((service) => (
-            <li key={service.id}>{service.title}</li>
-          ))}
-        </ul>
-      )}
-    </section>
+    <>
+      <Hero stats={stats} />
+      <div className={`container ${styles.sections}`}>
+        <Welcome />
+        <Services />
+        <About stats={stats} />
+        <Doctors />
+        <Reviews />
+        <Military />
+        <Booking />
+        <News />
+      </div>
+    </>
   );
 }

@@ -1,32 +1,86 @@
+/* Розміри з Figma: текст Montserrat 500 16, висота рядка 20.
+   md: 14 + 20 + 14 = 48px, lg: 16 + 20 + 16 = 52px.
+   Рамку 1.5px малюємо через inset box-shadow, а не border: Chrome округлює border
+   до цілих пікселів (1.5 → 1), і кнопка ставала на 1px нижчою за макет.
+   Тінь не впливає на розміри, тож padding такий самий, як у Figma. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 27px;
-  border: 1px solid transparent;
+  padding: 14px 28px;
+  border: 0;
   border-radius: var(--radius-sm);
   font-family: var(--font-heading);
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--transition), box-shadow var(--transition);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
 }
 
-.primary { background: var(--primary-300); color: var(--color-text-inverse); }
+.lg {
+  padding: 16px 32px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.primary {
+  background: var(--primary-300);
+  color: var(--color-text-inverse);
+}
+.primary.lg {
+  box-shadow: var(--shadow-primary);
+}
 .primary:active { background: var(--primary-400); }
 
 .secondary { background: var(--secondary-300); color: var(--color-text); }
 .secondary:active { background: var(--secondary-400); }
 
-.outline { background: var(--color-page); border-color: var(--dark-100); }
-.outline:hover { border-color: var(--primary-300); }
-.outline:active { background: var(--color-surface); border-color: var(--primary-300); }
+.outline {
+  --ring: inset 0 0 0 var(--border-strong) var(--primary-300);
+  background: transparent;
+  color: var(--primary-300);
+  box-shadow: var(--ring);
+}
+.outline:active { background: var(--primary-100); }
 
-.button:hover:not(:disabled) { box-shadow: var(--shadow-hover); }
+.gold {
+  background: var(--gold);
+  color: var(--primary-300);
+}
+
+/* «Детальніше →»: текстова кнопка, у макеті padding 14px 0 */
+.link {
+  padding-inline: 0;
+  color: var(--primary-300);
+}
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+.link .arrow {
+  transition: transform var(--transition);
+}
+
+/* --ring: рамка outline-кнопки, щоб ховер-тінь її не стирала */
+.button:not(.link):hover:not(:disabled) {
+  box-shadow: var(--ring, 0 0 transparent), var(--shadow-hover);
+}
 
 .button:disabled {
   background: var(--bg-400);
-  border-color: transparent;
   color: var(--color-text-disabled);
+  box-shadow: none;
   cursor: not-allowed;
 }

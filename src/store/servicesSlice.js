@@ -26,7 +26,7 @@ const servicesSlice = createSlice({
       })
       .addCase(fetchServices.fulfilled, (state, action) => {
         state.status = 'success';
-        state.items = action.payload;
+        state.items = action.payload.items;
       })
       .addCase(fetchServices.rejected, (state) => {
         state.status = 'error';
