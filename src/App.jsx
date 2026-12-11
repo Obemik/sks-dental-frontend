@@ -8,10 +8,10 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="about" element={<Stub title="Про клініку" />} />
+        <Route path="about" element={<Stub title="Про нас" />} />
         <Route path="services" element={<Stub title="Послуги" />} />
         <Route path="services/:id" element={<Stub title="Послуга" />} />
-        <Route path="doctors" element={<Stub title="Лікарі" />} />
+        <Route path="doctors" element={<Stub title="Наші лікарі" />} />
         <Route path="prices" element={<Stub title="Ціни" />} />
         <Route path="contacts" element={<Stub title="Контакти" />} />
         <Route path="*" element={<Stub title="Сторінку не знайдено" />} />
