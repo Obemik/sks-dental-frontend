@@ -1,0 +1,33 @@
+.header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.link {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.link:hover,
+.active {
+  color: var(--primary-300);
+}
+
+.active {
+  font-weight: 600;
+}

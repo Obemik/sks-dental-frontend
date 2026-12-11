@@ -1,0 +1,23 @@
+import { Routes, Route } from 'react-router-dom';
+import Layout from './component/layout/Layout';
+import Home from './screens/Home/Home';
+import Stub from './screens/Stub';
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<Stub title="Про клініку" />} />
+        <Route path="services" element={<Stub title="Послуги" />} />
+        <Route path="services/:id" element={<Stub title="Послуга" />} />
+        <Route path="doctors" element={<Stub title="Лікарі" />} />
+        <Route path="prices" element={<Stub title="Ціни" />} />
+        <Route path="contacts" element={<Stub title="Контакти" />} />
+        <Route path="*" element={<Stub title="Сторінку не знайдено" />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default App;
