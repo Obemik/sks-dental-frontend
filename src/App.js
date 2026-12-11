@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './component/layout/Layout';
+import Home from './screens/Home/Home';
+import Stub from './screens/Stub';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<Stub title="Про клініку" />} />
+        <Route path="services" element={<Stub title="Послуги" />} />
+        <Route path="services/:id" element={<Stub title="Послуга" />} />
+        <Route path="doctors" element={<Stub title="Лікарі" />} />
+        <Route path="prices" element={<Stub title="Ціни" />} />
+        <Route path="contacts" element={<Stub title="Контакти" />} />
+        <Route path="*" element={<Stub title="Сторінку не знайдено" />} />
+      </Route>
+    </Routes>
   );
 }
 

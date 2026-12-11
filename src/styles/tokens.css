@@ -1,0 +1,68 @@
+:root {
+  --primary-100: #e6f4f3;
+  --primary-200: #8cd4ce;
+  --primary-300: #0c4b47;
+  --primary-400: #07322f;
+
+  --secondary-100: #f0fdfa;
+  --secondary-200: #ccfbf1;
+  --secondary-300: #99f6e4;
+  --secondary-400: #5eead4;
+
+  --tertiary-100: #f9f6f0;
+  --tertiary-200: #d4be94;
+  --tertiary-300: #a48243;
+  --tertiary-400: #7d612e;
+
+  --success-100: #dcfce7;
+  --success-200: #86efac;
+  --success-300: #16a34a;
+  --success-400: #15803d;
+
+  --error-100: #fee2e2;
+  --error-200: #fca5a5;
+  --error-300: #dc2626;
+  --error-400: #991b1b;
+
+  --dark-100: #9ca3af;
+  --dark-200: #4b5563;
+  --dark-300: #1f2937;
+  --dark-400: #111827;
+
+  --bg-100: #ffffff;
+  --bg-200: #fefeff;
+  --bg-300: #f8f7fc;
+  --bg-400: #eeecf3;
+
+  --gold: #C5A059; 
+  --mint: #e6f0ef;
+  --line: #e2eae9;
+  --line-field: #d0dedc;
+  --muted: #4a5d5b;
+
+  --color-text: var(--dark-300);
+  --color-text-muted: var(--muted);
+  --color-text-disabled: var(--dark-100);
+  --color-text-inverse: var(--bg-100);
+  --color-page: var(--bg-100);
+  --color-surface: var(--bg-300);
+  --color-surface-mint: var(--mint);
+  --color-border: var(--line);
+  --color-border-field: var(--line-field);
+  --color-accent: var(--gold);
+
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+
+  --fs-h1: clamp(2rem, 1.35rem + 2.8vw, 3rem);      
+  --fs-h2: clamp(1.5rem, 1.17rem + 1.4vw, 2rem);    
+  --fs-h3: clamp(1.25rem, 1.09rem + 0.7vw, 1.5rem); 
+  --fs-body: 1rem;                                 
+
+  --container: 1200px; /* TODO: звірити з макетом */
+  --gutter: 16px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --shadow-hover: 0 8px 20px rgb(12 75 71 / 20%);
+  --transition: 0.2s ease;
+}
