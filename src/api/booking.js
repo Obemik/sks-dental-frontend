@@ -1,5 +1,4 @@
-export function createBookingRequest(data) {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve({ ok: true, data }), 800);
-  });
+// Серверного маршруту ще немає: не підтверджуємо незбережені дані.
+export async function createBookingRequest() {
+  throw new Error('Онлайн-запис ще недоступний. Зателефонуйте до клініки.');
 }

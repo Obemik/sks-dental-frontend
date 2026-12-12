@@ -1,5 +1,4 @@
-export function subscribeToNews(data) {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve({ ok: true, data }), 800);
-  });
+// Серверного маршруту ще немає: не підтверджуємо незбережені дані.
+export async function subscribeToNews() {
+  throw new Error('Онлайн-підписка ще недоступна. Спробуйте пізніше.');
 }

@@ -14,7 +14,7 @@ export default function Military() {
           види лікування та протезування за посвідченням УБД або військовим квитком.
         </p>
       </div>
-      <Button variant="gold">Записатися поза чергою</Button>
+      <Button variant="gold" href="#booking">Записатися поза чергою</Button>
     </section>
   );
 }
