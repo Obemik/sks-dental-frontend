@@ -25,18 +25,24 @@ export default function News() {
   const update = (field, value) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+    if (status === 'error') setStatus('idle');
   };
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (status === 'submitting') return;
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
     setStatus('submitting');
-    await subscribeToNews({ name: values.name.trim(), email: values.email.trim(), phone: values.phone });
-    setStatus('success');
-    setValues(initialValues);
+    try {
+      await subscribeToNews({ name: values.name.trim(), email: values.email.trim(), phone: values.phone });
+      setStatus('success');
+      setValues(initialValues);
+    } catch {
+      setStatus('error');
+    }
   }
 
   return (
@@ -84,6 +90,9 @@ export default function News() {
             error={errors.phone}
             onChange={(e) => update('phone', formatPhone(e.target.value))}
           />
+          {status === 'error' && (
+            <p role="alert">Онлайн-підписка поки недоступна. Спробуйте пізніше.</p>
+          )}
           <div className={styles.submit}>
             <Button type="submit" fullWidth disabled={status === 'submitting'}>
               {status === 'submitting' ? 'Надсилаємо…' : 'Підписатися'}

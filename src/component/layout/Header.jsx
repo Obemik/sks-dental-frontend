@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { openBooking } from '../../store/bookingSlice';
 import { clinic, navLinks } from '../../data/clinic';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
 import styles from './Header.module.css';
 
 export default function Header() {
-  const dispatch = useDispatch();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -44,7 +41,7 @@ export default function Header() {
           <a className={styles.phone} href={clinic.phoneHref}>
             {clinic.phone}
           </a>
-          <Button className={styles.book} onClick={() => dispatch(openBooking())}>
+          <Button className={styles.book} to="/#booking" onClick={closeMenu}>
             Записатися
           </Button>
           <button
