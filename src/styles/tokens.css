@@ -45,6 +45,26 @@
   --menu-ink: #1f2d2b;
   --disabled-surface: #f2f4f4;
   --disabled-ink: #7c8d8a;
+  --input-error-bg: #fff5f5;
+  --warning-surface: #fdf8ee;
+  --cabinet-bg: #f8fafa;
+  --tag-hover: #d2e5e2;
+
+  --track: #e8e8e8;
+  --step-line: #d9d9d9;
+  --muted-ring: #b0b5bf;
+  --dot-idle: #b0adc1;
+  --icon-idle: #9a999c;
+  --icon-ink: #292d32;
+  --social-border: #dcdae2;
+  --fab-disabled: #e3e3e3;
+  --heart: #ed579f;
+  --facebook: #2886f4;
+  --facebook-pressed: #2066b8;
+  --twitter: #2ec5e9;
+  --twitter-pressed: #259bb7;
+  --linkedin: #4475d3;
+  --linkedin-pressed: #375da6;
 
   --color-text: var(--ink);
   --color-text-muted: var(--muted);
@@ -73,8 +93,52 @@
   --color-disabled-text: var(--disabled-ink);
   --color-menu-text: var(--menu-ink);
 
+  --color-input-error: var(--input-error-bg);
+  --color-warning-surface: var(--warning-surface);
+  --color-cabinet: var(--cabinet-bg);
+  --color-tag-hover: var(--tag-hover);
+
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'Open Sans', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --type-h1: 700 48px/1.2 var(--font-heading);
+  --type-h2: 700 32px/1.3 var(--font-heading);
+  --type-h3: 600 24px/1.3 var(--font-heading);
+  --type-body: 400 16px/1.5 var(--font-body);
+  --type-button: 500 16px/normal var(--font-heading);
+  --type-eyebrow: 500 14px/20px var(--font-heading);
+  --type-caption: 500 13px/18px var(--font-heading);
+  --type-label: 500 14px/20px var(--font-heading);
+  --type-small: 400 12px/18px var(--font-body);
+  --type-specialty: 400 15px/22.5px var(--font-body);
+  --type-menu-item: 500 15px/20px var(--font-body);
+  --type-nav-item: 500 15px/22px var(--font-heading);
+  --type-question: 600 18px/26px var(--font-heading);
+  --type-modal-title: 700 26px/34px var(--font-heading);
+  --type-benefit-title: 600 22px/28px var(--font-heading);
+  --type-benefit-badge: 700 20px/28px var(--font-heading);
+  --type-check-label: 500 14px/21px var(--font-body);
+  --type-tag: 600 14px/20px var(--font-body);
+  --type-promo: 600 14px/normal var(--font-body);
+  --type-metric: 700 32px/40px var(--font-heading);
+  --tracking-nav-item: -0.28px;
+
+  --type-compact-h1: 700 36px/39.6px var(--font-heading);
+  --type-compact-h2: 700 32px/40px var(--font-heading);
+  --type-compact-h3: 600 20px/28px var(--font-heading);
+  --type-compact-h3-sm: 600 18px/26px var(--font-heading);
+  --type-compact-body: 400 14px/24px var(--font-body);
+  --type-compact-body-auto: 400 14px/normal var(--font-body);
+  --type-compact-button: 600 14px/20px var(--font-heading);
+  --type-compact-button-lg: 600 16px/24.2px var(--font-heading);
+
+  --type-inter-h1: 700 48px/1.2 var(--font-inter);
+  --type-inter-h2: 600 32px/1.3 var(--font-inter);
+  --type-inter-h3: 600 24px/1.3 var(--font-inter);
+  --type-inter-body: 400 16px/1.5 var(--font-inter);
+  --type-inter-button: 500 16px/normal var(--font-inter);
+  --type-inter-icon: 400 32px/36px var(--font-inter);
 
   --fs-h1: clamp(2rem, 1.35rem + 2.8vw, 3rem);      
   --fs-h2: clamp(1.5rem, 1.17rem + 1.4vw, 2rem);    
@@ -93,5 +157,11 @@
   --shadow-primary: 0 9px 15px rgb(116 83 236 / 20%);
   --shadow-hover: 0 8px 20px rgb(12 75 71 / 20%);
   --shadow-dropdown: 0 12px 20px rgb(12 75 71 / 14%);
+  --shadow-card: 0 8px 32px rgb(12 75 71 / 8%);
+  --shadow-toast: 0 8px 16px rgb(12 75 71 / 8%);
+  --shadow-float: 0 8px 20px rgb(116 83 236 / 20%);
+  --shadow-knob: 0 4px 12px rgb(0 0 0 / 12%);
+  --radius-pill: 100px;
+  --overlay: rgb(7 50 47 / 45%);
   --transition: 0.2s ease;
 }

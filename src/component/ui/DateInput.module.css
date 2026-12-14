@@ -1,0 +1,7 @@
+.date input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.date input:not(:focus):invalid {
+  color: var(--color-placeholder);
+}

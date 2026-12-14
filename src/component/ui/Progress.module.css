@@ -1,0 +1,197 @@
+.label {
+  font: var(--type-label);
+  color: var(--primary-300);
+}
+
+.value {
+  font: var(--type-label);
+  color: var(--color-text-muted);
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.range {
+  --knob: 24px;
+  width: 100%;
+  height: var(--knob);
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--primary-300) var(--fill), var(--track) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--primary-300) var(--fill), var(--track) var(--fill));
+}
+
+.range::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: calc((6px - var(--knob)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--secondary-300) 0 4px, var(--color-page) 4.5px);
+  box-shadow: var(--shadow-knob);
+  appearance: none;
+  transition: box-shadow var(--transition);
+}
+
+.range::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--secondary-300) 0 4px, var(--color-page) 4.5px);
+  box-shadow: var(--shadow-knob);
+}
+
+.range:hover::-webkit-slider-thumb,
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    inset 0 0 0 3px var(--primary-300),
+    var(--shadow-knob);
+}
+
+.range:hover::-moz-range-thumb,
+.range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    inset 0 0 0 3px var(--primary-300),
+    var(--shadow-knob);
+}
+
+.range:focus-visible {
+  outline: none;
+}
+
+.range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progressHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-300);
+  transition: width var(--transition);
+}
+
+.steps {
+  display: flex;
+  align-items: flex-start;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 32px);
+  right: calc(-50% + 32px);
+  height: 2px;
+  background: var(--step-line);
+}
+
+.done:not(:last-child)::after {
+  background: var(--primary-300);
+}
+
+.node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-page);
+  box-shadow: inset 0 0 0 2px var(--muted-ring);
+  font: var(--type-label);
+  color: var(--color-text-muted);
+}
+
+.current .node {
+  box-shadow: inset 0 0 0 2px var(--primary-300);
+  color: var(--primary-300);
+}
+
+.done .node {
+  background: var(--primary-300);
+  box-shadow: none;
+  color: var(--color-text-inverse);
+}
+
+.stepLabel {
+  font: var(--type-small);
+  color: var(--color-text-muted);
+}
+
+.current .stepLabel,
+.done .stepLabel {
+  color: var(--primary-300);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dot-idle);
+  cursor: pointer;
+  transition: box-shadow var(--transition), background-color var(--transition);
+}
+
+.dot:hover {
+  box-shadow: 0 0 0 3px var(--primary-200);
+}
+
+.dotActive {
+  background: var(--primary-300);
+}

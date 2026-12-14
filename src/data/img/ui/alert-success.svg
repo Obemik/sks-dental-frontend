@@ -1,0 +1,13 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Success Icon" clip-path="url(#clip0_0_6)">
+<circle id="Status Icon Background" cx="12" cy="12" r="12" fill="#0C4B47"/>
+<g id="Success Check">
+<path id="Vector" d="M6.75 12L10.5 15.75L18 8.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
