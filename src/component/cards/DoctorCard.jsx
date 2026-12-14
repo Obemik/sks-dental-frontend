@@ -1,15 +1,18 @@
+import { formatYears } from '../../utils/format';
 import Skeleton from '../ui/Skeleton';
 import styles from './DoctorCard.module.css';
 
-export default function DoctorCard({ doctor }) {
-  const { fullName, position, photoUrl } = doctor;
+export default function DoctorCard({ doctor, showExperience = false }) {
+  const { fullName, position, photoUrl, experienceYears } = doctor;
 
   return (
     <article className={styles.card}>
       <div className={styles.photo}>
         {photoUrl && <img src={photoUrl} alt={fullName} loading="lazy" />}
       </div>
-      <span className={styles.badge}>Команда Dentist Clinic</span>
+      <span className={styles.badge}>
+        {showExperience ? `Стаж ${formatYears(experienceYears)}` : 'Команда Dentist Clinic'}
+      </span>
       <h3 className={styles.name}>{fullName}</h3>
       <p className={styles.position}>{position}</p>
     </article>

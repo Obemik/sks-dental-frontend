@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom';
+import arrowDark from '../../data/img/arrow-right.svg';
+import arrowLight from '../../data/img/arrow-right-white.svg';
 import styles from './Button.module.css';
-
-function ArrowIcon() {
-  return (
-    <svg className={styles.arrow} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M4.5 10h10.5M11 6.25 14.75 10 11 13.75" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
 
 export default function Button({
   variant = 'primary',
@@ -34,7 +28,15 @@ export default function Button({
   const content = (
     <>
       {children}
-      {arrow && <ArrowIcon />}
+      {arrow && (
+        <img
+          className={styles.arrow}
+          src={variant === 'primary' ? arrowLight : arrowDark}
+          alt=""
+          width="24"
+          height="24"
+        />
+      )}
     </>
   );
 

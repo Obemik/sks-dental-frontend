@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { clinic, navLinks } from '../../data/clinic';
+import userAdd from '../../data/img/user-add.svg';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
+import NavDropdown from './NavDropdown';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -19,19 +21,29 @@ export default function Header() {
           className={menuOpen ? `${styles.nav} ${styles.navOpen}` : styles.nav}
           aria-label="Основна навігація"
         >
-          {navLinks.map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              onClick={closeMenu}
-              className={({ isActive }) =>
-                isActive ? `${styles.link} ${styles.active}` : styles.link
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+          {navLinks.map(({ to, label, menu }) =>
+            menu ? (
+              <NavDropdown
+                key={to}
+                label={label}
+                items={menu}
+                wide={to === '/about'}
+                onNavigate={closeMenu}
+              />
+            ) : (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
+              >
+                {label}
+              </NavLink>
+            ),
+          )}
           <a className={styles.menuPhone} href={clinic.phoneHref}>
             {clinic.phone}
           </a>
@@ -41,6 +53,10 @@ export default function Header() {
           <a className={styles.phone} href={clinic.phoneHref}>
             {clinic.phone}
           </a>
+          <Link className={styles.login} to="/login" onClick={closeMenu}>
+            <img src={userAdd} alt="" width="24" height="24" />
+            Увійти
+          </Link>
           <Button className={styles.book} to="/#booking" onClick={closeMenu}>
             Записатися
           </Button>
