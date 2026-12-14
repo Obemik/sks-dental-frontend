@@ -1,7 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './component/layout/Layout';
 import Home from './screens/Home/Home';
 import Stub from './screens/Stub';
+
+const UiKit = import.meta.env.DEV ? lazy(() => import('./screens/UiKit/UiKit')) : null;
 
 function App() {
   return (
@@ -19,6 +22,16 @@ function App() {
         <Route path="promotions" element={<Stub title="Акції та спецпропозиції" />} />
         <Route path="faq" element={<Stub title="Питання та відповіді" />} />
         <Route path="login" element={<Stub title="Вхід" />} />
+        {UiKit && (
+          <Route
+            path="ui-kit"
+            element={
+              <Suspense fallback={null}>
+                <UiKit />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="*" element={<Stub title="Сторінку не знайдено" />} />
       </Route>
     </Routes>

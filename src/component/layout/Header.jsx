@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { clinic, navLinks } from '../../data/clinic';
-import userAdd from '../../data/img/user-add.svg';
+import userAdd from '../../data/img/icons/user-add.svg';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
 import NavDropdown from './NavDropdown';

@@ -1,0 +1,81 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open {
+  box-shadow: inset 0 0 0 var(--border-strong) var(--primary-300);
+}
+
+.value,
+.placeholder {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--color-placeholder);
+}
+
+.chevron {
+  color: var(--primary-300);
+  transition: transform var(--transition);
+}
+
+.open .chevron {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  max-height: 364px;
+  padding: 4px;
+  overflow-y: auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-page);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border-field),
+    var(--shadow-card);
+}
+
+.option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font: var(--type-compact-body-auto);
+  color: var(--dark-200);
+  cursor: pointer;
+}
+
+.active {
+  background: var(--color-surface-mint);
+}
+
+.selected {
+  font-weight: 600;
+  color: var(--primary-300);
+}
+
+.option[aria-disabled='true'] {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}

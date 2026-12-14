@@ -1,0 +1,97 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 240px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-page);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--primary-300);
+  cursor: pointer;
+}
+
+.navButton:hover {
+  background: var(--color-surface-mint);
+}
+
+.month {
+  font: var(--type-compact-button);
+  color: var(--primary-300);
+}
+
+.grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px 0;
+  table-layout: fixed;
+}
+
+.weekday {
+  height: 22px;
+  padding: 0;
+  font: var(--type-small);
+  color: var(--dark-200);
+  text-align: center;
+}
+
+.grid td {
+  height: 29px;
+  padding: 0;
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font: var(--type-small);
+  color: var(--dark-300);
+  cursor: pointer;
+}
+
+.day:hover:not(.selected) {
+  background: var(--color-surface-mint);
+}
+
+.today:not(.selected) {
+  box-shadow: inset 0 0 0 1px var(--color-border-field);
+}
+
+.selected {
+  background: var(--primary-300);
+  color: var(--color-text-inverse);
+}
+
+.dot {
+  position: absolute;
+  top: 24px;
+  left: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--secondary-400);
+}

@@ -1,0 +1,9 @@
+<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-increment-add">
+<g id="Check box">
+<rect width="25" height="25" rx="5" fill="white"/>
+<rect x="1" y="1" width="23" height="23" rx="4" stroke-width="2" stroke="black" stroke-opacity="0.35"/>
+</g>
+<path id="Vector" d="M19.5833 11.25H13.3333V5H11.25V11.25H5V13.3333H11.25V19.5833H13.3333V13.3333H19.5833V11.25Z" fill="black" fill-opacity="0.33"/>
+</g>
+</svg>

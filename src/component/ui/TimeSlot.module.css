@@ -1,0 +1,34 @@
+.slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 40px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-page);
+  box-shadow: inset 0 0 0 1px var(--color-border-field);
+  font: var(--type-eyebrow);
+  color: var(--primary-300);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.slot:hover:not(:disabled, .selected) {
+  background: var(--color-surface-mint);
+}
+
+.selected {
+  background: var(--primary-300);
+  box-shadow: none;
+  color: var(--color-text-inverse);
+}
+
+.slot:disabled {
+  background: var(--color-disabled-surface);
+  box-shadow: none;
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}

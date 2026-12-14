@@ -1,28 +1,28 @@
-import { useId } from 'react';
-import styles from './Input.module.css';
+import Field, { useFieldIds } from './Field';
+import styles from './Field.module.css';
 
-export default function Input({ label, error, className = '', id, ...props }) {
-  const autoId = useId();
-  const inputId = id ?? autoId;
-  const errorId = `${inputId}-error`;
+export default function Input({ label, error, hint, tone, className = '', id, ...props }) {
+  const { controlId, errorId, hintId } = useFieldIds(id);
+  const describedBy = error ? errorId : hint ? hintId : undefined;
 
   return (
-    <div className={`${styles.field} ${className}`}>
-      <label className={styles.label} htmlFor={inputId}>
-        {label}
-      </label>
+    <Field
+      label={label}
+      htmlFor={controlId}
+      error={error}
+      errorId={errorId}
+      hint={hint}
+      hintId={hintId}
+      tone={tone}
+      className={className}
+    >
       <input
-        id={inputId}
-        className={error ? `${styles.input} ${styles.invalid}` : styles.input}
+        id={controlId}
+        className={styles.control}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
+        aria-describedby={describedBy}
         {...props}
       />
-      {error && (
-        <p id={errorId} className={styles.error} role="alert">
-          {error}
-        </p>
-      )}
-    </div>
+    </Field>
   );
 }
