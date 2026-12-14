@@ -1,0 +1,24 @@
+.dialog {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.dialog::backdrop {
+  background: var(--overlay);
+}
+
+.close {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--type-modal-title);
+  color: var(--primary-300);
+  cursor: pointer;
+}

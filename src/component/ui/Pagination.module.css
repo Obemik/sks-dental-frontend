@@ -1,0 +1,37 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-page);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font: var(--type-eyebrow);
+  color: var(--primary-300);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.item:hover:not(.active) {
+  background: var(--color-surface-mint);
+}
+
+.active {
+  background: var(--primary-300);
+  box-shadow: inset 0 0 0 1px var(--primary-300);
+  color: var(--color-text-inverse);
+  cursor: default;
+}
+
+.prev {
+  transform: rotate(180deg);
+}

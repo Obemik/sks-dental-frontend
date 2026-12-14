@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom';
-import arrowDark from '../../data/img/arrow-right.svg';
-import arrowLight from '../../data/img/arrow-right-white.svg';
+import Icon from './Icon';
 import styles from './Button.module.css';
+
+const variantClass = { outline: 'secondary', link: 'ghost' };
 
 export default function Button({
   variant = 'primary',
   size = 'md',
   arrow = false,
+  icon,
   fullWidth = false,
+  disabled = false,
   to,
   href,
   type = 'button',
@@ -17,9 +20,10 @@ export default function Button({
 }) {
   const classes = [
     styles.button,
-    styles[variant],
-    styles[size],
+    styles[variantClass[variant] ?? variant],
+    styles[`${variantClass[variant] ?? variant}-${size}`],
     fullWidth && styles.fullWidth,
+    disabled && styles.disabled,
     className,
   ]
     .filter(Boolean)
@@ -27,19 +31,19 @@ export default function Button({
 
   const content = (
     <>
+      {icon && <Icon name={icon} />}
       {children}
-      {arrow && (
-        <img
-          className={styles.arrow}
-          src={variant === 'primary' ? arrowLight : arrowDark}
-          alt=""
-          width="24"
-          height="24"
-        />
-      )}
+      {arrow && <Icon name="arrow-right" />}
     </>
   );
 
+  if ((to || href) && disabled) {
+    return (
+      <span className={classes} aria-disabled="true" {...props}>
+        {content}
+      </span>
+    );
+  }
   if (to) {
     return (
       <Link to={to} className={classes} {...props}>
@@ -55,7 +59,7 @@ export default function Button({
     );
   }
   return (
-    <button type={type} className={classes} {...props}>
+    <button type={type} className={classes} disabled={disabled} {...props}>
       {content}
     </button>
   );

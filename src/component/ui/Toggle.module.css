@@ -1,0 +1,101 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.wrap {
+  position: relative;
+  flex: none;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+
+.track {
+  position: relative;
+  display: block;
+  transition: background-color var(--transition);
+}
+
+.knob {
+  position: absolute;
+  display: block;
+  background: var(--color-page);
+  transition: transform var(--transition);
+}
+
+.round .track {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--color-border-field);
+}
+
+.round .knob {
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.round .input:checked + .track .knob {
+  transform: translateX(20px);
+}
+
+.square .track {
+  width: 95px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-400);
+}
+
+.square .knob {
+  top: 3px;
+  left: 4px;
+  width: 43px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-knob);
+}
+
+.square .knob::after {
+  content: '';
+  position: absolute;
+  inset: 13px 14px;
+  border-radius: 4px;
+  background: var(--secondary-300);
+}
+
+.square .input:checked + .track .knob {
+  transform: translateX(44px);
+}
+
+.input:checked + .track {
+  background: var(--primary-300);
+}
+
+.input:focus-visible + .track {
+  outline: 2px solid var(--primary-300);
+  outline-offset: 2px;
+}
+
+.label {
+  font: var(--type-check-label);
+  color: var(--primary-300);
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

@@ -1,0 +1,18 @@
+.wrap {
+  position: relative;
+}
+
+.textarea {
+  display: block;
+  padding-bottom: 32px;
+  resize: vertical;
+}
+
+.counter {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  font: var(--type-small);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}

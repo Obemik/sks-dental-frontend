@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = { isOpen: false, serviceId: null, doctorId: null };
+const initialState = { isOpen: false, serviceId: null, doctorId: null, promo: null, priority: false };
 
 const bookingSlice = createSlice({
   name: 'booking',
