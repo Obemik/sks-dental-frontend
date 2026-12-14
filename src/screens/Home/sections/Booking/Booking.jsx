@@ -27,6 +27,7 @@ export default function Booking() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (status === 'submitting') return;
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
@@ -91,7 +92,7 @@ export default function Booking() {
             />
             {status === 'error' && (
               <p className={styles.formError} role="alert">
-                Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.
+                Онлайн-запис поки недоступний. Зателефонуйте нам, щоб записатися на прийом.
               </p>
             )}
             <Button type="submit" fullWidth disabled={status === 'submitting'}>

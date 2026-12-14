@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
+  padding: 12px 24px;
   border: 0;
   border-radius: var(--radius-sm);
   font-family: var(--font-heading);
@@ -14,6 +14,7 @@
   cursor: pointer;
   transition:
     background-color var(--transition),
+    color var(--transition),
     box-shadow var(--transition);
 }
 
@@ -27,53 +28,71 @@
 
 .arrow {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .primary {
-  background: var(--primary-300);
+  background: var(--color-action);
   color: var(--color-text-inverse);
 }
 .primary.lg {
   box-shadow: var(--shadow-primary);
 }
-.primary:active { background: var(--primary-400); }
+.primary:hover:not(:disabled) {
+  background: var(--color-action-hover);
+  color: var(--color-action-pressed);
+}
+.primary:active:not(:disabled) {
+  background: var(--color-action-pressed);
+  color: var(--color-text-inverse);
+}
 
 .secondary { background: var(--secondary-300); color: var(--color-text); }
 .secondary:active { background: var(--secondary-400); }
 
 .outline {
-  --ring: inset 0 0 0 var(--border-strong) var(--primary-300);
+  --ring: inset 0 0 0 var(--border-strong) var(--color-action);
   background: transparent;
-  color: var(--primary-300);
+  color: var(--color-action);
   box-shadow: var(--ring);
 }
-.outline:active { background: var(--primary-100); }
+.outline:hover:not(:disabled) {
+  background: var(--color-ghost-hover);
+}
+.outline:active:not(:disabled) {
+  --ring: inset 0 0 0 var(--border-strong) var(--color-action-pressed);
+  background: var(--color-ghost-pressed);
+  color: var(--color-action-pressed);
+}
 
 .gold {
   background: var(--gold);
   color: var(--primary-300);
 }
+.gold:hover:not(:disabled) {
+  box-shadow: var(--shadow-hover);
+}
 
 .link {
-  padding-inline: 0;
-  color: var(--primary-300);
+  padding: 12px;
+  color: var(--color-action);
 }
-.link:hover .arrow {
-  transform: translateX(4px);
+.link:hover {
+  background: var(--color-ghost-hover);
 }
-.link .arrow {
-  transition: transform var(--transition);
-}
-
-.button:not(.link):hover:not(:disabled) {
-  box-shadow: var(--ring, 0 0 transparent), var(--shadow-hover);
+.link:active {
+  background: var(--color-ghost-pressed);
+  color: var(--color-action-pressed);
 }
 
 .button:disabled {
-  background: var(--bg-400);
-  color: var(--color-text-disabled);
+  --ring: inset 0 0 0 var(--border-strong) var(--color-border-field);
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
   box-shadow: none;
   cursor: not-allowed;
+}
+.outline:disabled {
+  box-shadow: var(--ring);
 }

@@ -25,10 +25,10 @@ export default function Hero({ stats }) {
             Точна 3D-діагностика, естетична реставрація та імплантація європейського рівня для всієї родини
           </p>
           <div className={styles.actions}>
-            <Button size="lg" href="#booking">
+            <Button size="lg" href="#booking" className={styles.primaryCta}>
               Записатися на прийом
             </Button>
-            <Button size="lg" variant="outline" href="#services">
+            <Button size="lg" variant="outline" href="#services" className={styles.outlineCta}>
               Наші послуги
             </Button>
           </div>

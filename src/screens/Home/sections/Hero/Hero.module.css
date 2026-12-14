@@ -65,6 +65,15 @@
   gap: 16px;
 }
 
+.primaryCta:not(:hover, :active) {
+  background: var(--primary-300);
+}
+
+.outlineCta:not(:active) {
+  --ring: inset 0 0 0 var(--border-strong) var(--primary-300);
+  color: var(--primary-300);
+}
+
 .rating {
   align-self: flex-start;
   display: flex;

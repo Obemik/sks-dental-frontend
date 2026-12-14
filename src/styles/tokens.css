@@ -34,13 +34,17 @@
   --bg-300: #f8f7fc;
   --bg-400: #eeecf3;
 
-  --gold: #C5A059; 
+  --gold: #c5a059;
   --mint: #e6f0ef;
   --line: #e2eae9;
   --line-field: #d0dedc;
   --muted: #4a5d5b;
   --ink: #1e2928;
   --gold-light: #e5c585;
+  --forest: #133b34;
+  --menu-ink: #1f2d2b;
+  --disabled-surface: #f2f4f4;
+  --disabled-ink: #7c8d8a;
 
   --color-text: var(--ink);
   --color-text-muted: var(--muted);
@@ -60,6 +64,14 @@
   --color-glass-card: rgb(255 255 255 / 25%);
   --color-gold-badge: rgb(197 160 89 / 20%);
   --color-star: rgb(164 130 67 / 90%);
+  --color-action: var(--forest);
+  --color-action-hover: var(--primary-200);
+  --color-action-pressed: var(--primary-400);
+  --color-ghost-hover: var(--primary-100);
+  --color-ghost-pressed: var(--mint);
+  --color-disabled-surface: var(--disabled-surface);
+  --color-disabled-text: var(--disabled-ink);
+  --color-menu-text: var(--menu-ink);
 
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'Open Sans', sans-serif;
@@ -80,5 +92,6 @@
   --border-strong: 1.5px;
   --shadow-primary: 0 9px 15px rgb(116 83 236 / 20%);
   --shadow-hover: 0 8px 20px rgb(12 75 71 / 20%);
+  --shadow-dropdown: 0 12px 20px rgb(12 75 71 / 14%);
   --transition: 0.2s ease;
 }

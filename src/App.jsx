@@ -15,6 +15,10 @@ function App() {
         <Route path="prices" element={<Stub title="Ціни" />} />
         <Route path="contacts" element={<Stub title="Контакти" />} />
         <Route path="reviews" element={<Stub title="Відгуки" />} />
+        <Route path="military" element={<Stub title="Військовим та ветеранам" />} />
+        <Route path="promotions" element={<Stub title="Акції та спецпропозиції" />} />
+        <Route path="faq" element={<Stub title="Питання та відповіді" />} />
+        <Route path="login" element={<Stub title="Вхід" />} />
         <Route path="*" element={<Stub title="Сторінку не знайдено" />} />
       </Route>
     </Routes>
