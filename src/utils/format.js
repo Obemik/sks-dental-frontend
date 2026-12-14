@@ -7,3 +7,5 @@ export function plural(n, [one, few, many]) {
 }
 
 export const formatRating = (rating) => (rating == null ? '—' : rating.toFixed(1));
+
+export const formatYears = (years) => `${years} ${plural(years, ['рік', 'роки', 'років'])}`;

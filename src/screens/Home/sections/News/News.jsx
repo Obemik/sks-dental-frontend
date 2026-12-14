@@ -11,7 +11,7 @@ function validate({ name, email, phone }) {
   return collectErrors({
     name: validateName(name),
     email: validateEmail(email),
-    phone: validatePhone(phone, { required: false }),
+    phone: validatePhone(phone),
   });
 }
 
@@ -90,14 +90,14 @@ export default function News() {
             error={errors.phone}
             onChange={(e) => update('phone', formatPhone(e.target.value))}
           />
-          {status === 'error' && (
-            <p role="alert">Онлайн-підписка поки недоступна. Спробуйте пізніше.</p>
-          )}
           <div className={styles.submit}>
             <Button type="submit" fullWidth disabled={status === 'submitting'}>
               {status === 'submitting' ? 'Надсилаємо…' : 'Підписатися'}
             </Button>
           </div>
+          {status === 'error' && (
+            <p className={styles.formError} role="alert">Онлайн-підписка поки недоступна. Спробуйте пізніше.</p>
+          )}
         </form>
       )}
     </section>

@@ -59,6 +59,39 @@
   display: none;
 }
 
+.login {
+  position: relative;
+  display: none;
+  align-items: center;
+  padding: 12px 24px 12px 48px;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 var(--border-strong) var(--color-action);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-action);
+  white-space: nowrap;
+  transition: background-color var(--transition);
+}
+
+.login:hover {
+  background: var(--color-ghost-hover);
+}
+
+.login:active {
+  background: var(--color-ghost-pressed);
+  box-shadow: inset 0 0 0 var(--border-strong) var(--color-action-pressed);
+  color: var(--color-action-pressed);
+}
+
+.login img {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  width: 24px;
+  height: 24px;
+}
+
 .book {
   padding-inline: 12px;
   font-size: 0.875rem;
@@ -83,16 +116,20 @@
     display: inline;
   }
 
+  .login {
+    display: inline-flex;
+  }
+
   .menuPhone {
     display: none;
   }
 
   .actions {
-    gap: 20px;
+    gap: 16px;
   }
 
   .book {
-    padding-inline: 28px;
+    padding-inline: 24px;
     font-size: 1rem;
   }
 }

@@ -1,15 +1,7 @@
 import { Link } from 'react-router-dom';
-import { clinic, navLinks } from '../../data/clinic';
+import { clinic, footerServiceLinks, navLinks } from '../../data/clinic';
 import Logo from '../ui/Logo';
 import styles from './Footer.module.css';
-
-const footerServices = [
-  'Імплантація зубів',
-  'Лікування карієсу',
-  'Професійна гігієна',
-  'Протезування',
-  'Естетична стоматологія',
-];
 
 export default function Footer() {
   return (
@@ -38,9 +30,9 @@ export default function Footer() {
           <div>
             <h2 className={styles.title}>Наші послуги</h2>
             <ul className={styles.list}>
-              {footerServices.map((title) => (
-                <li key={title}>
-                  <Link to="/services">{title}</Link>
+              {footerServiceLinks.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
                 </li>
               ))}
             </ul>
