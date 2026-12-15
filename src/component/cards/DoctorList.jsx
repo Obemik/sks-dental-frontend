@@ -2,10 +2,12 @@ import StateMessage from '../ui/StateMessage';
 import DoctorCard, { DoctorCardSkeleton } from './DoctorCard';
 import styles from './DoctorList.module.css';
 
-export default function DoctorList({ status, data, retry, skeletons = 4, showExperience = false }) {
+export default function DoctorList({ status, data, retry, skeletons = 4, showExperience = false, columns = 4 }) {
+  const gridClass = columns === 2 ? `${styles.grid} ${styles.two}` : styles.grid;
+
   if (status === 'loading') {
     return (
-      <div className={styles.grid} aria-busy="true" aria-label="Завантаження лікарів">
+      <div className={gridClass} aria-busy="true" aria-label="Завантаження лікарів">
         {Array.from({ length: skeletons }, (_, i) => (
           <DoctorCardSkeleton key={i} />
         ))}
@@ -28,7 +30,7 @@ export default function DoctorList({ status, data, retry, skeletons = 4, showExp
   }
 
   return (
-    <ul className={styles.grid}>
+    <ul className={gridClass}>
       {data.items.map((doctor) => (
         <li key={doctor.id} className={styles.item}>
           <DoctorCard doctor={doctor} showExperience={showExperience} />

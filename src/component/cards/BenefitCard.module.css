@@ -12,10 +12,22 @@
 .badge {
   padding: 8px 16px;
   border-radius: 10px;
-  background: var(--color-surface-mint);
   font: var(--type-benefit-badge);
   color: var(--primary-300);
   white-space: nowrap;
+}
+
+.mint {
+  background: var(--color-surface-mint);
+}
+
+.light {
+  background: var(--primary-100);
+}
+
+.badge.dark {
+  background: var(--primary-300);
+  color: var(--gold);
 }
 
 .title {

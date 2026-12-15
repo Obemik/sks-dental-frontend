@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { clinic, navLinks } from '../../data/clinic';
+import { aboutLinks, navLinks } from '../../data/clinic';
 import userAdd from '../../data/img/icons/user-add.svg';
+import { useServices } from '../../hooks/useServices';
+import { ClinicPhone } from '../blocks/ClinicContact';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
 import NavDropdown from './NavDropdown';
@@ -9,7 +11,15 @@ import styles from './Header.module.css';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { items: services } = useServices();
   const closeMenu = () => setMenuOpen(false);
+
+  const menus = {
+    about: aboutLinks,
+    services: services.length
+      ? services.map(({ slug, menuTitle }) => ({ to: `/services/${slug}`, label: menuTitle }))
+      : [{ to: '/services', label: 'Усі послуги' }],
+  };
 
   return (
     <header className={styles.header}>
@@ -26,8 +36,9 @@ export default function Header() {
               <NavDropdown
                 key={to}
                 label={label}
-                items={menu}
-                wide={to === '/about'}
+                to={to}
+                items={menus[menu]}
+                wide={menu === 'about'}
                 onNavigate={closeMenu}
               />
             ) : (
@@ -44,15 +55,11 @@ export default function Header() {
               </NavLink>
             ),
           )}
-          <a className={styles.menuPhone} href={clinic.phoneHref}>
-            {clinic.phone}
-          </a>
+          <ClinicPhone className={styles.menuPhone} />
         </nav>
 
         <div className={styles.actions}>
-          <a className={styles.phone} href={clinic.phoneHref}>
-            {clinic.phone}
-          </a>
+          <ClinicPhone className={styles.phone} />
           <Link className={styles.login} to="/login" onClick={closeMenu}>
             <img src={userAdd} alt="" width="24" height="24" />
             Увійти

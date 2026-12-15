@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom';
+import Skeleton from '../ui/Skeleton';
 import styles from './PageBanner.module.css';
 
-export default function PageBanner({ image, breadcrumbs, title, text }) {
+export default function PageBanner({ image, variant = 'gradient', breadcrumbs, title, text, loading = false }) {
   return (
     <section className={styles.banner}>
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.gradient} />
-        <img className={styles.image} src={image} alt="" />
-      </div>
+      {image && (
+        <div className={`${styles.backdrop} ${styles[variant]}`} aria-hidden="true">
+          <div className={styles.shade} />
+          <img className={styles.image} src={image} alt="" />
+        </div>
+      )}
       <div className={`container ${styles.content}`}>
         <nav aria-label="Хлібні крихти">
           <ol className={styles.breadcrumbs}>
@@ -23,7 +26,7 @@ export default function PageBanner({ image, breadcrumbs, title, text }) {
             ))}
           </ol>
         </nav>
-        <h1 className={styles.title}>{title}</h1>
+        {loading ? <Skeleton className={styles.skeleton} /> : <h1 className={styles.title}>{title}</h1>}
         {text && <p className={styles.text}>{text}</p>}
       </div>
     </section>

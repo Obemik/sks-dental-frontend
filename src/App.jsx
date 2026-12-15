@@ -4,6 +4,8 @@ import Layout from './component/layout/Layout';
 import Doctor from './screens/Doctor/Doctor';
 import Doctors from './screens/Doctors/Doctors';
 import Home from './screens/Home/Home';
+import Service from './screens/Service/Service';
+import Services from './screens/Services/Services';
 import Stub from './screens/Stub';
 
 const UiKit = import.meta.env.DEV ? lazy(() => import('./screens/UiKit/UiKit')) : null;
@@ -14,8 +16,8 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<Stub title="Про нас" />} />
-        <Route path="services" element={<Stub title="Послуги" />} />
-        <Route path="services/:slug" element={<Stub title="Послуга" />} />
+        <Route path="services" element={<Services />} />
+        <Route path="services/:slug" element={<Service />} />
         <Route path="doctors" element={<Doctors />} />
         <Route path="doctors/:slug" element={<Doctor />} />
         <Route path="prices" element={<Stub title="Ціни" />} />

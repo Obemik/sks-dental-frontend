@@ -83,6 +83,7 @@
   --color-glass-badge: rgb(255 255 255 / 40%);
   --color-glass-card: rgb(255 255 255 / 25%);
   --color-gold-badge: rgb(197 160 89 / 20%);
+  --color-banner-veil: rgb(230 244 243 / 50%);
   --color-star: rgb(164 130 67 / 90%);
   --color-action: var(--forest);
   --color-action-hover: var(--primary-200);
@@ -106,6 +107,7 @@
   --type-h2: 700 32px/1.3 var(--font-heading);
   --type-h3: 600 24px/1.3 var(--font-heading);
   --type-body: 400 16px/1.5 var(--font-body);
+  --type-body-lg: 400 18px/26px var(--font-body);
   --type-button: 500 16px/normal var(--font-heading);
   --type-eyebrow: 500 14px/20px var(--font-heading);
   --type-caption: 500 13px/18px var(--font-heading);

@@ -2,6 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  background: var(--primary-100);
 }
 
 .backdrop {
@@ -11,13 +12,20 @@
   pointer-events: none;
 }
 
-.gradient {
+.shade {
   position: absolute;
   inset: 0;
+}
+
+.gradient {
+  background: var(--color-page);
+}
+
+.gradient .shade {
   background: linear-gradient(to right, var(--primary-100), transparent 33.897%);
 }
 
-.image {
+.gradient .image {
   position: absolute;
   top: -17.08%;
   left: 0;
@@ -25,6 +33,18 @@
   height: 134.28%;
   max-width: none;
   opacity: 0.3;
+}
+
+.veil .shade {
+  z-index: 1;
+  background: var(--color-banner-veil);
+}
+
+.veil .image {
+  width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 .content {
@@ -55,6 +75,13 @@
 .title {
   font: var(--type-h1);
   color: var(--color-heading);
+}
+
+.content .skeleton {
+  width: 600px;
+  max-width: 100%;
+  height: 58px;
+  background: var(--color-page);
 }
 
 .text {
