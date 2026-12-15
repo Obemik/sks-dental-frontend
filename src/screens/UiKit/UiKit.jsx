@@ -3,7 +3,9 @@ import { useDispatch } from 'react-redux';
 import { openBooking } from '../../store/bookingSlice';
 import AppointmentModal from '../../component/blocks/AppointmentModal';
 import FaqItem from '../../component/blocks/FaqItem';
+import OpeningHours from '../../component/blocks/OpeningHours';
 import QuickBooking from '../../component/blocks/QuickBooking';
+import ReviewsPanel from '../../component/blocks/ReviewsPanel';
 import BenefitCard from '../../component/cards/BenefitCard';
 import CrmDatePicker, { toDateKey } from '../../component/crm/CrmDatePicker';
 import DentalChart from '../../component/crm/DentalChart';
@@ -25,9 +27,12 @@ import {
   SocialButton,
 } from '../../component/ui/IconButtons';
 import Input from '../../component/ui/Input';
+import Figure from '../../component/ui/Figure';
 import NavList from '../../component/ui/NavList';
 import NumberStepper from '../../component/ui/NumberStepper';
 import Pagination from '../../component/ui/Pagination';
+import PriceTable from '../../component/ui/PriceTable';
+import Rating from '../../component/ui/Rating';
 import PasswordInput from '../../component/ui/PasswordInput';
 import { PaginationDots, ProgressBar, Slider, StepProgress } from '../../component/ui/Progress';
 import Radio from '../../component/ui/Radio';
@@ -37,8 +42,18 @@ import Textarea from '../../component/ui/Textarea';
 import TimeSlot from '../../component/ui/TimeSlot';
 import Toast from '../../component/ui/Toast';
 import Toggle from '../../component/ui/Toggle';
-import { aboutLinks, serviceLinks } from '../../data/clinic';
+import { aboutLinks } from '../../data/clinic';
 import styles from './UiKit.module.css';
+
+const serviceLinks = [
+  { to: '/services/implantation', label: 'Імплантація зубів' },
+  { to: '/services/whitening', label: 'Професійне відбілювання' },
+];
+
+const prices = [
+  { id: 1, title: 'Консультація', price: 0, priceFrom: false },
+  { id: 2, title: 'Встановлення імпланта', price: 14500, priceFrom: true },
+];
 
 const doctors = [
   'Олександр Коваленко',
@@ -272,7 +287,17 @@ export default function UiKit() {
           title="Знижка на лікування"
           description="Для військовослужбовців та ветеранів на всі види стоматологічних послуг."
         />
+        <BenefitCard badge="CAD" title="2. Цифрове планування" description="Бейдж парних етапів послуги." tone="dark" />
         <QuickBooking />
+        <OpeningHours />
+        <Rating value={5} />
+        <Rating value={3.6} />
+        <div className={styles.form}>
+          <Figure imageUrl="/img/services/implantation-1.webp" caption="Фото з підписом" />
+          <Figure caption="Фото ще немає" />
+        </div>
+        <PriceTable items={prices} />
+        <ReviewsPanel />
       </Section>
 
       <Section title="Модальне вікно запису">

@@ -1,7 +1,11 @@
-import Button from '../../../../component/ui/Button';
-import styles from './Military.module.css';
+import { useDispatch } from 'react-redux';
+import { openBooking } from '../../store/bookingSlice';
+import Button from '../ui/Button';
+import styles from './MilitaryBanner.module.css';
 
-export default function Military() {
+export default function MilitaryBanner() {
+  const dispatch = useDispatch();
+
   return (
     <section className={styles.banner} aria-labelledby="military-title">
       <div className={styles.message}>
@@ -14,7 +18,9 @@ export default function Military() {
           види лікування та протезування за посвідченням УБД або військовим квитком.
         </p>
       </div>
-      <Button variant="gold" href="#booking">Записатися поза чергою</Button>
+      <Button variant="gold" onClick={() => dispatch(openBooking({ priority: true }))}>
+        Записатися поза чергою
+      </Button>
     </section>
   );
 }

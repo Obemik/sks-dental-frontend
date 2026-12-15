@@ -28,7 +28,7 @@
 .services {
   width: 416px;
   max-width: 100%;
-  padding: 16px;
+  padding: 17px;
   border-radius: var(--radius-lg);
   background: var(--color-page);
   box-shadow: inset 0 0 0 1px var(--color-border);
@@ -38,6 +38,11 @@
   padding: 16px;
   border-radius: 10px;
   font: var(--type-button);
+  line-height: 20px;
+}
+
+.services .active {
+  color: var(--primary-100);
 }
 
 .cabinet {

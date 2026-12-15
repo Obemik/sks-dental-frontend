@@ -29,3 +29,5 @@ export function formatPhone(value) {
 }
 
 export const isPhoneComplete = (value) => phoneDigits(value).length === 10;
+
+export const phoneHref = (value) => `tel:${value.replace(/[^\d+]/g, '')}`;

@@ -9,7 +9,7 @@ export default function Layout() {
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
     const frame = window.requestAnimationFrame(() => {

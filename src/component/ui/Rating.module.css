@@ -1,0 +1,22 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.value {
+  font: var(--type-h3);
+  color: var(--color-heading);
+}
+
+.stars {
+  display: flex;
+  justify-content: space-between;
+  width: 116px;
+  padding-inline: 2px;
+  color: var(--tertiary-400);
+}
+
+.empty {
+  color: var(--color-border-field);
+}

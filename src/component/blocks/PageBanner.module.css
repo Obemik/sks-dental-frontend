@@ -1,0 +1,91 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--primary-100);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+.gradient {
+  background: var(--color-page);
+}
+
+.gradient .shade {
+  background: linear-gradient(to right, var(--primary-100), transparent 33.897%);
+}
+
+.gradient .image {
+  position: absolute;
+  top: -17.08%;
+  left: 0;
+  width: 133.23%;
+  height: 134.28%;
+  max-width: none;
+  opacity: 0.3;
+}
+
+.veil .shade {
+  z-index: 1;
+  background: var(--color-banner-veil);
+}
+
+.veil .image {
+  width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-block: 48px 56px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font: var(--type-compact-body);
+  color: var(--color-heading);
+}
+
+.crumb {
+  display: flex;
+  gap: 4px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.title {
+  font: var(--type-h1);
+  color: var(--color-heading);
+}
+
+.content .skeleton {
+  width: 600px;
+  max-width: 100%;
+  height: 58px;
+  background: var(--color-page);
+}
+
+.text {
+  max-width: 858px;
+  font: var(--type-h3);
+  color: var(--primary-400);
+}

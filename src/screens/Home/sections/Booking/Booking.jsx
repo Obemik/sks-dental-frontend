@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { createBookingRequest } from '../../../../api/booking';
+import { ClinicAddress, ClinicPhone } from '../../../../component/blocks/ClinicContact';
 import Button from '../../../../component/ui/Button';
 import Input from '../../../../component/ui/Input';
 import SectionTitle from '../../../../component/ui/SectionTitle';
-import { clinic } from '../../../../data/clinic';
 import { formatPhone, PHONE_PLACEHOLDER } from '../../../../utils/phone';
 import { collectErrors, validateName, validatePhone } from '../../../../utils/validation';
 import styles from './Booking.module.css';
@@ -53,10 +53,8 @@ export default function Booking() {
             Координатор зв’яжеться з вами, щоб підтвердити візит. Обговоримо ваш запит і підберемо зручний
             час прийому.
           </p>
-          <a className={styles.phone} href={clinic.phoneHref}>
-            {clinic.phone}
-          </a>
-          <p>{clinic.address}</p>
+          <ClinicPhone className={styles.phone} />
+          <ClinicAddress />
         </div>
 
         {status === 'success' ? (

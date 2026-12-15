@@ -6,7 +6,7 @@ import StateMessage from '../../../../component/ui/StateMessage';
 import { useAsync } from '../../../../hooks/useAsync';
 import styles from './Reviews.module.css';
 
-const fetchLatest = () => getReviews({ limit: 1 });
+const fetchLatest = () => getReviews({ placement: 'home', limit: 1 });
 
 export default function Reviews() {
   const { status, data, retry } = useAsync(fetchLatest);
