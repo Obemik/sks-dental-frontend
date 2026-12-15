@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './component/layout/Layout';
+import Doctor from './screens/Doctor/Doctor';
+import Doctors from './screens/Doctors/Doctors';
 import Home from './screens/Home/Home';
 import Stub from './screens/Stub';
 
@@ -14,7 +16,8 @@ function App() {
         <Route path="about" element={<Stub title="Про нас" />} />
         <Route path="services" element={<Stub title="Послуги" />} />
         <Route path="services/:slug" element={<Stub title="Послуга" />} />
-        <Route path="doctors" element={<Stub title="Наші лікарі" />} />
+        <Route path="doctors" element={<Doctors />} />
+        <Route path="doctors/:slug" element={<Doctor />} />
         <Route path="prices" element={<Stub title="Ціни" />} />
         <Route path="contacts" element={<Stub title="Контакти" />} />
         <Route path="reviews" element={<Stub title="Відгуки" />} />

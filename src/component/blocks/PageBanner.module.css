@@ -1,0 +1,64 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--primary-100), transparent 33.897%);
+}
+
+.image {
+  position: absolute;
+  top: -17.08%;
+  left: 0;
+  width: 133.23%;
+  height: 134.28%;
+  max-width: none;
+  opacity: 0.3;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-block: 48px 56px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font: var(--type-compact-body);
+  color: var(--color-heading);
+}
+
+.crumb {
+  display: flex;
+  gap: 4px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.title {
+  font: var(--type-h1);
+  color: var(--color-heading);
+}
+
+.text {
+  max-width: 858px;
+  font: var(--type-h3);
+  color: var(--primary-400);
+}
