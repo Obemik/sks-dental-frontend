@@ -4,11 +4,12 @@ import AppointmentModal from './AppointmentModal';
 
 export default function BookingModal() {
   const dispatch = useDispatch();
-  const { isOpen, promo, priority } = useSelector((state) => state.booking);
+  const { isOpen, serviceId, promo, priority } = useSelector((state) => state.booking);
 
   return (
     <AppointmentModal
       open={isOpen}
+      serviceId={serviceId}
       promo={promo}
       priority={priority}
       onClose={() => dispatch(closeBooking())}

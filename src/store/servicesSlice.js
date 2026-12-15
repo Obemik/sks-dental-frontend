@@ -3,7 +3,7 @@ import { getServices } from '../api/services';
 
 export const fetchServices = createAsyncThunk(
   'services/fetch',
-  () => getServices(),
+  () => getServices({ limit: 50 }),
   {
     condition: (_, { getState }) => {
       const { status } = getState().services;

@@ -10,7 +10,7 @@ import styles from './AppointmentModal.module.css';
 
 const initialValues = { name: '', phone: '', military: false };
 
-function AppointmentForm({ onClose, promo, priority, initialStatus, titleId }) {
+function AppointmentForm({ onClose, serviceId, promo, priority, initialStatus, titleId }) {
   const [values, setValues] = useState({ ...initialValues, military: priority });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(initialStatus);
@@ -34,6 +34,7 @@ function AppointmentForm({ onClose, promo, priority, initialStatus, titleId }) {
         name: values.name.trim(),
         phone: values.phone,
         military: values.military,
+        serviceId: serviceId ?? undefined,
         promo: promo ?? undefined,
       });
       setStatus('success');
@@ -121,13 +122,21 @@ function AppointmentForm({ onClose, promo, priority, initialStatus, titleId }) {
   );
 }
 
-export default function AppointmentModal({ open, onClose, promo = null, priority = false, initialStatus = 'idle' }) {
+export default function AppointmentModal({
+  open,
+  onClose,
+  serviceId = null,
+  promo = null,
+  priority = false,
+  initialStatus = 'idle',
+}) {
   const titleId = useId();
 
   return (
     <Modal open={open} onClose={onClose} labelledBy={titleId}>
       <AppointmentForm
         onClose={onClose}
+        serviceId={serviceId}
         promo={promo}
         priority={priority}
         initialStatus={initialStatus}

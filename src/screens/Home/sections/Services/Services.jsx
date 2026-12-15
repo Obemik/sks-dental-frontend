@@ -1,15 +1,13 @@
-import { getServices } from '../../../../api/services';
-import ServiceCard, { ServiceCardSkeleton } from '../../../../component/cards/ServiceCard';
+import ServiceList from '../../../../component/cards/ServiceList';
 import SectionTitle from '../../../../component/ui/SectionTitle';
-import StateMessage from '../../../../component/ui/StateMessage';
-import { useAsync } from '../../../../hooks/useAsync';
+import { useServices } from '../../../../hooks/useServices';
 import styles from './Services.module.css';
 
 const LIMIT = 6;
-const fetchPopular = () => getServices({ popular: true, limit: LIMIT });
 
 export default function Services() {
-  const { status, data, retry } = useAsync(fetchPopular);
+  const services = useServices();
+  const popular = services.items.filter((service) => service.isPopular).slice(0, LIMIT);
 
   return (
     <section id="services" className={styles.section} aria-labelledby="services-title">
@@ -22,35 +20,7 @@ export default function Services() {
         </p>
       </div>
 
-      {status === 'loading' && (
-        <div className={styles.grid} aria-busy="true" aria-label="Завантаження послуг">
-          {Array.from({ length: LIMIT }, (_, i) => (
-            <ServiceCardSkeleton key={i} />
-          ))}
-        </div>
-      )}
-
-      {status === 'error' && (
-        <StateMessage
-          title="Не вдалося завантажити послуги"
-          text="Перевірте з’єднання з інтернетом і спробуйте ще раз."
-          onRetry={retry}
-        />
-      )}
-
-      {status === 'success' && data.items.length === 0 && (
-        <StateMessage title="Послуги скоро з’являться" text="Ми оновлюємо перелік послуг. Зателефонуйте нам, щоб дізнатися деталі." />
-      )}
-
-      {status === 'success' && data.items.length > 0 && (
-        <ul className={styles.grid}>
-          {data.items.map((service) => (
-            <li key={service.id} className={styles.item}>
-              <ServiceCard service={service} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <ServiceList {...services} items={popular} skeletons={LIMIT} />
     </section>
   );
 }

@@ -1,0 +1,49 @@
+.wrapper {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-page);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--color-heading);
+}
+
+.table th,
+.table td {
+  padding: 24px;
+}
+
+.table th {
+  background: var(--primary-100);
+  font: var(--type-compact-h3);
+  text-align: left;
+}
+
+.table td {
+  border-bottom: 1px solid var(--color-border);
+  font: var(--type-body);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table td.price {
+  font: var(--type-button);
+}
+
+@media (min-width: 1200px) {
+  .table .price {
+    width: 240px;
+  }
+}

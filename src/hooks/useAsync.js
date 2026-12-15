@@ -9,7 +9,7 @@ export function useAsync(fn) {
 
     fn()
       .then((data) => active && setState({ status: 'success', data }))
-      .catch(() => active && setState({ status: 'error', data: null }));
+      .catch((error) => active && setState({ status: 'error', data: null, error }));
 
     return () => {
       active = false;

@@ -4,7 +4,7 @@ import About from './sections/About/About';
 import Booking from './sections/Booking/Booking';
 import Doctors from './sections/Doctors/Doctors';
 import Hero from './sections/Hero/Hero';
-import Military from './sections/Military/Military';
+import MilitaryBanner from '../../component/blocks/MilitaryBanner';
 import News from './sections/News/News';
 import Reviews from './sections/Reviews/Reviews';
 import Services from './sections/Services/Services';
@@ -23,7 +23,7 @@ export default function Home() {
         <About stats={stats} />
         <Doctors />
         <Reviews />
-        <Military />
+        <MilitaryBanner />
         <Booking />
         <News />
       </div>
