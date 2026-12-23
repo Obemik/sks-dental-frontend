@@ -26,7 +26,7 @@ function App() {
         <Route path="military" element={<Stub title="Військовим та ветеранам" />} />
         <Route path="promotions" element={<Stub title="Акції та спецпропозиції" />} />
         <Route path="faq" element={<Stub title="Питання та відповіді" />} />
-        <Route path="login" element={<Stub title="Вхід" />} />
+
         {UiKit && (
           <Route
             path="ui-kit"
@@ -37,6 +37,7 @@ function App() {
             }
           />
         )}
+
         <Route path="*" element={<Stub title="Сторінку не знайдено" />} />
       </Route>
     </Routes>

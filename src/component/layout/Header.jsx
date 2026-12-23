@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { aboutLinks, navLinks } from '../../data/clinic';
@@ -9,15 +10,19 @@ import Logo from '../ui/Logo';
 import NavDropdown from './NavDropdown';
 import styles from './Header.module.css';
 
-export default function Header() {
+export default function Header({ onLoginClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { items: services } = useServices();
+
   const closeMenu = () => setMenuOpen(false);
 
   const menus = {
     about: aboutLinks,
     services: services.length
-      ? services.map(({ slug, menuTitle }) => ({ to: `/services/${slug}`, label: menuTitle }))
+      ? services.map(({ slug, menuTitle }) => ({
+          to: `/services/${slug}`,
+          label: menuTitle,
+        }))
       : [{ to: '/services', label: 'Усі послуги' }],
   };
 
@@ -28,7 +33,11 @@ export default function Header() {
 
         <nav
           id="main-nav"
-          className={menuOpen ? `${styles.nav} ${styles.navOpen}` : styles.nav}
+          className={
+            menuOpen
+              ? `${styles.nav} ${styles.navOpen}`
+              : styles.nav
+          }
           aria-label="Основна навігація"
         >
           {navLinks.map(({ to, label, menu }) =>
@@ -48,36 +57,68 @@ export default function Header() {
                 end={to === '/'}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                  isActive
+                    ? `${styles.link} ${styles.active}`
+                    : styles.link
                 }
               >
                 {label}
               </NavLink>
             ),
           )}
+
           <ClinicPhone className={styles.menuPhone} />
         </nav>
 
         <div className={styles.actions}>
           <ClinicPhone className={styles.phone} />
-          <Link className={styles.login} to="/login" onClick={closeMenu}>
-            <img src={userAdd} alt="" width="24" height="24" />
+
+          <button
+            type="button"
+            className={styles.login}
+            onClick={() => {
+              closeMenu();
+              onLoginClick?.();
+            }}
+          >
+            <img
+              src={userAdd}
+              alt=""
+              width="24"
+              height="24"
+            />
             Увійти
-          </Link>
-          <Button className={styles.book} to="/#booking" onClick={closeMenu}>
+          </button>
+
+          <Button
+            className={styles.book}
+            to="/#booking"
+            onClick={closeMenu}
+          >
             Записатися
           </Button>
+
           <button
             type="button"
             className={styles.burger}
-            aria-label={menuOpen ? 'Закрити меню' : 'Відкрити меню'}
+            aria-label={
+              menuOpen ? 'Закрити меню' : 'Відкрити меню'
+            }
             aria-expanded={menuOpen}
             aria-controls="main-nav"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
               <path
-                d={menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'}
+                d={
+                  menuOpen
+                    ? 'M6 6l12 12M18 6 6 18'
+                    : 'M4 7h16M4 12h16M4 17h16'
+                }
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
