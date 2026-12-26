@@ -36,13 +36,6 @@ export default function Register({ onSwitchToLogin }) {
       return;
     }
 
-    console.log('Реєстрація:', {
-      name,
-      phone,
-      password,
-      marketing
-    });
-
     setMessage('Дані заповнено. Підключення справжньої реєстрації буде додано пізніше.');
   };
 

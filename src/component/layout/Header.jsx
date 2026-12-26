@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { aboutLinks, navLinks } from '../../data/clinic';
 import userAdd from '../../data/img/icons/user-add.svg';
 import { useServices } from '../../hooks/useServices';
@@ -68,6 +68,16 @@ export default function Header({ onLoginClick }) {
           )}
 
           <ClinicPhone className={styles.menuPhone} />
+          <button
+            type="button"
+            className={`${styles.link} ${styles.menuLogin}`}
+            onClick={() => {
+              closeMenu();
+              onLoginClick?.();
+            }}
+          >
+            Увійти
+          </button>
         </nav>
 
         <div className={styles.actions}>

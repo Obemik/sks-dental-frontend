@@ -5,10 +5,11 @@ import DoctorList from '../../component/cards/DoctorList';
 import SectionTitle from '../../component/ui/SectionTitle';
 import banner from '../../data/img/doctors_banner.webp';
 import { useAsync } from '../../hooks/useAsync';
+import { fetchAllPages } from '../../utils/pagination.js';
 import styles from './Doctors.module.css';
 
 const SKELETONS = 8;
-const fetchDoctors = () => getDoctors({ limit: 50 });
+const fetchDoctors = () => fetchAllPages(getDoctors);
 
 const breadcrumbs = [{ label: 'Головна', to: '/' }, { label: 'Наші лікарі' }];
 

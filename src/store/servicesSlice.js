@@ -1,9 +1,9 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getServices } from '../api/services';
+import { getAllServices } from '../api/services';
 
 export const fetchServices = createAsyncThunk(
   'services/fetch',
-  () => getServices({ limit: 50 }),
+  () => getAllServices(),
   {
     condition: (_, { getState }) => {
       const { status } = getState().services;

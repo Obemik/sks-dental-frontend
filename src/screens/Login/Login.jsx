@@ -1,5 +1,7 @@
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import Modal from '../../component/ui/Modal';
+import styles from './Login.module.css';
 import Register from '../Register/Register';
 
 function Tooth() {
@@ -16,41 +18,20 @@ function Tooth() {
 }
 
 export default function Login({ isOpen, onClose }) {
+  return (
+    <Modal open={isOpen} onClose={onClose} labelledBy="auth-title" className={styles.dialog}>
+      <LoginForm onClose={onClose} />
+    </Modal>
+  );
+}
+
+function LoginForm({ onClose }) {
   const [mode, setMode] = useState('login');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [smsMode, setSmsMode] = useState(false);
   const [message, setMessage] = useState('');
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const closeOnEscape = (e) => {
-      if (e.key === 'Escape') {
-        onClose?.();
-      }
-    };
-
-    window.addEventListener('keydown', closeOnEscape);
-
-    return () => {
-      document.body.style.overflow = oldOverflow;
-      window.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (isOpen) {
-      setMode('login');
-      setMessage('');
-    }
-  }, [isOpen]);
-
-  if (!isOpen) return null;
 
   const switchMode = (newMode) => {
     setMode(newMode);
@@ -72,37 +53,11 @@ export default function Login({ isOpen, onClose }) {
       return;
     }
 
-    console.log('Вхід:', {
-      phone,
-      password,
-      method: smsMode ? 'sms' : 'password'
-    });
-
     setMessage('Форму заповнено. Підключення авторизації буде додано окремо.');
   };
 
   return (
     <div
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose?.();
-      }}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'var(--overlay)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-        overflowY: 'auto'
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="auth-title"
-        onMouseDown={(e) => e.stopPropagation()}
         style={{
           position: 'relative',
           width: '100%',
@@ -302,7 +257,6 @@ export default function Login({ isOpen, onClose }) {
             </div>
           </>
         )}
-      </div>
     </div>
   );
 }
